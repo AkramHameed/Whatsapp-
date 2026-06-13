@@ -5,8 +5,8 @@ class Groups extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Center(
-      child:  Text("Calls", style: TextStyle(color:  Colors.white),),
+    return Center(
+      child: Text("Groups", style: TextStyle(color: Colors.white)),
     );
   }
 }

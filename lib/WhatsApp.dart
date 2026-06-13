@@ -16,71 +16,8 @@ class WhatsApp extends StatefulWidget {
 
 class _WhatsAppState extends State<WhatsApp> {
   int index = 3;
-  List pages = [
-    CallScreen(),
-    ChatsScreen(),
-    ResentsScreen(),
-    GroupsScreen(),
-  ]
-  List summeries = [
-    {
-      "name": "ابراهيم",
-      "time": "8:00",
-      "massage": "اهلا وسهلا ",
-      "massageCount": 10,
-      "imagePath": "images/image3.jpg",
-      "isRead": false,
-    },
-    {
-      "name": "رمزي ",
-      "time": "8:00",
-      "massage": "اهلا وسهلا ",
-      "massageCount": 10,
-      "imagePath": "images/image2.jpg",
-      "isRead": true,
-    },
-    {
-      "name": "ابراهيم",
-      "time": "8:00",
-      "massage": "اهلا وسهلا ",
-      "massageCount": 5,
-      "imagePath": "images/image8.jpg",
-      "isRead": true,
-    },
-    {
-      "name": "ابراهيم",
-      "time": "8:00",
-      "massage": "اهلا وسهلا ",
-      "massageCount": 10,
-      "imagePath": "images/image7.jpg",
-      "isRead": true,
-    },
-    {
-      "name": "ابراهيم",
-      "time": "8:00",
-      "massage": "اهلا وسهلا ",
-      "massageCount": 10,
-      "imagePath": "images/image6.jpg",
-      "isRead": true,
-    },
-    {
-      "name": "ابراهيم",
-      "time": "8:00",
-      "massage": "اهلا وسهلا ",
-      "massageCount": 10,
-      "imagePath": "images/image4.jpg",
-      "isRead": true,
-    },
-    {
-      "name": "ابراهيم",
-      "time": "8:00",
-      "massage": "اهلا وسهلا ",
-      "massageCount": 10,
-      "imagePath": "images/image1.jpg",
-      "isRead": false,
-    },
-  ];
-  List pages = [CallScreen(), ChatsScreen(), Groups(), Resents()];
+  List pages = [CallScreen(), Groups(), Resents(), ChatsScreen()];
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -152,14 +89,6 @@ class _WhatsAppState extends State<WhatsApp> {
             ),
           ),
 
-          // leading: const Row(
-          //   children: [
-
-          //     // Icon((Icons.more_vert), color: Colors.black),
-          //     SizedBox(width: 10),
-          //     Icon((Icons.camera_alt_outlined), color: Colors.black),
-          //   ],
-          // ),
           title: Container(
             alignment: Alignment.centerRight,
             padding: EdgeInsets.only(top: 10),
@@ -172,36 +101,7 @@ class _WhatsAppState extends State<WhatsApp> {
           ),
         ),
 
-        body: Container(
-          padding: EdgeInsets.all(10),
-          child: ListView.builder(
-            itemCount: summeries.length,
-            itemBuilder: (context, index) {
-              return InkWell(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => ChatDetails(
-                        name: summeries[index]["name"],
-                        imagePath: summeries[index]["imagePath"],
-                      ),
-                    ),
-                  );
-                },
-                child: ChatSumery(
-                  name: summeries[index]["name"],
-                  imagePath: summeries[index]["imagePath"],
-                  massage: summeries[index]["massage"],
-                  massageCount: summeries[index]["massageCount"],
-                  time: summeries[index]["time"],
-                  isRead: summeries[index]["isRead"],
-                ),
-              );
-            },
-          ),
-        ),
-
+        body: pages[index],
         floatingActionButton: FloatingActionButton(
           onPressed: () {
             print("object");
@@ -217,10 +117,7 @@ class _WhatsAppState extends State<WhatsApp> {
             setState(() {
               this.index = value;
             });
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => pages[index],),
-            );
+
             print(index);
           },
           type: BottomNavigationBarType.fixed,

@@ -6,7 +6,7 @@ class Resents extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(
-      child: Text("Calls", style: TextStyle(color: Colors.white)),
+      child: Text("Resents", style: TextStyle(color: Colors.white)),
     );
   }
 }
